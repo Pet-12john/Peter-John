@@ -1,0 +1,132 @@
+/* General page styles */
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Fade in animation for the whole page */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Navbar */
+.navbar {
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transition: background-color 0.3s ease;
+}
+.navbar:hover {
+    background-color: #212529;
+}
+.navbar-brand {
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: transform 0.3s ease;
+}
+.navbar-brand:hover {
+    transform: scale(1.1);
+}
+.nav-link {
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+.nav-link:hover {
+    color: #ffc107 !important;
+    transform: translateY(-2px);
+}
+
+/* Dashboard cards */
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Card hover effect (everything glows + scales) */
+.card:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    animation: hover-glow 1.5s ease-in-out infinite;
+}
+
+/* Hover glow animation */
+@keyframes hover-glow {
+    0% { box-shadow: 0 0 0 rgba(255,255,255,0); }
+    50% { box-shadow: 0 0 20px rgba(255,255,255,0.5); }
+    100% { box-shadow: 0 0 0 rgba(255,255,255,0); }
+}
+
+/* Animate card title and text */
+.card .card-title,
+.card .card-text {
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+.card:hover .card-title {
+    transform: translateY(-3px);
+    color: #fff8dc; /* lighter color on hover */
+}
+.card:hover .card-text {
+    transform: translateY(3px) scale(1.1);
+    color: #f1f1f1;
+}
+
+/* Optional ripple effect on hover */
+.card::after {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 0; height: 0;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: width 0.6s ease, height 0.6s ease, opacity 0.6s ease;
+}
+.card:hover::after {
+    width: 250%;
+    height: 250%;
+    opacity: 0;
+}
+
+/* Recent orders table */
+.table {
+    margin-bottom: 0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.table thead {
+    background-color: #343a40;
+    color: #fff;
+}
+.table-hover tbody tr {
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    transform: scale(1.01);
+}
+
+/* Card header */
+.card-header {
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: background-color 0.3s ease;
+}
+.card-header:hover {
+    background-color: #495057;
+}
+
+/* Badges */
+.badge {
+    font-size: 0.85rem;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.badge:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
